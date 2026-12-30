@@ -1,0 +1,153 @@
+.page-about main{background:#0b090b;overflow:clip;padding:0}
+.memoir{--display:Anton,Impact,sans-serif;--flame:var(--ruby);--space:clamp(3.5rem,6.6vw,7rem);--gulf:clamp(2.25rem,6.4vw,7.5rem);color:#fff7ef;font-size:clamp(1rem,1.16vw,1.22rem)}
+.memoir p{font:inherit;line-height:1.72;color:#d4cecd;text-wrap:pretty;margin:0;max-width:none}
+.memoir p+p{margin-top:1.05em}
+.memoir a,.story-film{color:#fff7f2;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#f0443e;text-decoration-thickness:1px}
+.story-film{display:inline;text-align:left}
+.memoir a:hover,.story-film:hover{color:var(--flame)}
+.memoir strong{color:#fff6ee;font-weight:650}
+.memoir a:hover strong{color:inherit}
+/* Portrait title */
+.story-stage{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding-top:clamp(1.3rem,2.4vw,2.8rem);z-index:0;
+ background:linear-gradient(0deg,#0b090b 0%,transparent 27%),radial-gradient(ellipse 43% 74% at 53% 60%,#8a171e 0%,#48090efa 36%,#1a090c88 78%,transparent),#0b090b}
+.story-light{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 30% 60% at -3% 18%,#ffe8d84d,transparent),linear-gradient(127deg,transparent 4%,#ffddcc10 13%,#ffd3b905 14%,#ffcebd14 18%,transparent 28%),radial-gradient(ellipse 19% 52% at 94% 86%,#e12a191c,transparent);mask-image:linear-gradient(black 25%,transparent)}
+.story-label,.memoir h3{font:550 clamp(.78rem,1vw,.96rem)/1.55 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.story-label{display:flex;align-items:center;justify-content:center;gap:1.55rem;color:#fae7dd;letter-spacing:.36em}
+.story-label:before,.story-label:after,.legacy h3:before,.legacy h3:after{content:'';width:clamp(40px,6vw,100px);height:1px;background:linear-gradient(to right,transparent,#ff4539)}
+.story-label:after,.legacy h3:after{rotate:180deg}
+.title-scene{width:min(86vw,1480px);aspect-ratio:1200/415;position:relative;margin:.45rem auto 0;isolation:isolate}
+.title-scene h1{position:absolute;inset:18% 0 auto;line-height:0;pointer-events:none}
+.title-scene h1 svg{width:100%;overflow:visible;fill:url(#lacquer);font:400 202px/1 var(--display);letter-spacing:-.024em;text-transform:uppercase}
+.story-face{position:absolute;top:0;left:54%;translate:-50% 0;height:120%;aspect-ratio:576/800;pointer-events:none;mask-image:linear-gradient(black 52%,#000e 61%,transparent 84%)}
+.story-face svg{height:100%;width:100%;filter:grayscale(1) contrast(1.05) brightness(1.29) sepia(.13) drop-shadow(-3px 0 5px #fca29140)}
+.roles{z-index:1;position:relative;margin:-3.3vw auto 0;max-width:86%;width:fit-content;font-size:clamp(.86rem,1.09vw,1.12rem);letter-spacing:.065em;text-transform:uppercase;line-height:1.8;text-wrap:balance;text-shadow:0 1px 10px #000}
+.roles strong{font-weight:550}
+.roles span{white-space:nowrap}
+.roles:after{content:'';display:block;width:60px;height:1px;background:#fb443b;box-shadow:0 0 14px 1px #ea342946;margin:1.55rem auto 0}
+.motes,.motes i{position:absolute;pointer-events:none;z-index:-1}
+.motes{inset:0;mask-image:linear-gradient(black 45%,transparent 94%)}
+.motes i{top:var(--y);left:var(--x);width:var(--d);height:var(--d);background:#ffddd3;opacity:.36;box-shadow:0 0 8px 1px #ff9c8788;border-radius:50%}
+.motes i:nth-child(3n){filter:blur(2px);opacity:.5}
+.foreword,.chapters{margin-inline:auto;width:min(83%,1210px);position:relative}
+.foreword{text-align:center;max-width:52em;font-size:1.04em;padding-top:1.65rem}
+.foreword p+p{margin-top:.65rem}
+.foreword p:last-child,.opening .words p:nth-child(2),.afterword .words:last-child p:last-child{font:600 clamp(1.18rem,1.56vw,1.9rem)/1.42 Inter,Arial,sans-serif;letter-spacing:-.025em;color:#ffe8dc;margin-top:1rem;text-wrap:balance}
+/* Long-form chapters */
+.chapter{position:relative;isolation:isolate;margin-top:var(--space)}
+.chapter-title{position:relative}
+.memoir h2,.memoir blockquote{font:400 clamp(2.75rem,4.25vw,5.2rem)/1.09 var(--display);letter-spacing:-.01em;text-transform:uppercase;overflow-wrap:break-word;color:var(--flame);margin:0;text-wrap:balance}
+.memoir h3{margin:1.05rem 0 0;letter-spacing:.13em;text-align:inherit;color:#f5eae4}
+.spread,.double-words{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:start;gap:var(--gulf)}
+.spread>.chapter-title{position:sticky;top:15vh}
+.opening,.education,.cinema{padding-top:clamp(2.25rem,4.6vw,5rem)}
+.opening:before,.education:before,.cinema:before,.perspectives:before{content:'';position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#df3b35,#f4464029 21%,#fff2 85%,transparent)}
+.iris{width:48%;position:absolute;aspect-ratio:1;z-index:-1;left:-15%;top:-14%;opacity:.36;mask-image:radial-gradient(#000,transparent 71%);background:radial-gradient(closest-side,#48151a,transparent),repeating-radial-gradient(closest-side,#b74b3e77 0 1px,transparent 2px 10px)}
+.iris:before{content:'';position:absolute;inset:13%;border-radius:50%;background:repeating-conic-gradient(#f44a3f77 0deg .25deg,transparent .32deg 3deg);mask-image:radial-gradient(closest-side,transparent 90%,#000 91%)}
+.double-words{grid-template-columns:repeat(2,minmax(0,1fr))}
+.agency,.afterword{text-align:center}
+.agency>.chapter-title,.afterword>.chapter-title{margin:0 auto 2.25rem}
+.agency>.chapter-title h2{font-size:clamp(2.3rem,3.85vw,4.5rem)}
+.agency .double-words{text-align:left}
+.story-year{font:400 clamp(5.7rem,10.8vw,12rem)/1.03 var(--display);display:block;letter-spacing:-.015em;background:linear-gradient(175deg,#ff8972 8%,#f73330 48%,#741119 91%);background-clip:text;color:transparent;padding-bottom:.1em}
+.story-dash{display:block;font-size:.68em;line-height:.6;margin:0 0 .54em;color:#e3423d}
+.agency:before{content:'';position:absolute;inset:-14% -38%;z-index:-1;background:radial-gradient(ellipse 44% 42% at 50% 32%,#560c126b,transparent)}
+.legacy{margin-top:2.5rem}
+.legacy h3{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:0}
+.legacy dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.4rem 0;margin:1.5rem auto 0}
+.legacy dl div{width:20%}
+.legacy dt{font:400 clamp(2.4rem,4.3vw,5rem)/1.08 var(--display);letter-spacing:-.01em;color:#ff6759;font-variant-numeric:lining-nums}
+.legacy dd{margin:.55rem 0 0;font-size:.9em;color:#ded4d2}
+.illustrated{display:block;position:relative;padding-block:1.75rem}
+.illustrated>.chapter-title,.illustrated>.words{width:53%;margin-left:auto;position:relative;top:auto}
+.illustrated>.words,.perspectives .words{margin-top:1.45rem}
+.story-image{position:absolute;inset:0 auto 0 -10%;width:62%;z-index:-1;mask-image:radial-gradient(ellipse 59% 53% at 45% center,black 27%,transparent 99%)}
+.story-image img{height:100%;object-position:20% 52%;filter:sepia(.18) brightness(.82)}
+.story-image:after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#df15136e,transparent 42%,#e50e1555);mix-blend-mode:screen}
+.lens .story-image img{object-position:0 50%}
+.cinema .chapter-title{padding-right:3%}
+.perspectives{padding-top:var(--space)}
+.perspectives h2{font-size:clamp(2.45rem,3.75vw,4.5rem)}
+.perspectives:before{background:linear-gradient(to right,transparent,#ff514985,transparent)}
+.perspectives section+section{margin-top:3.5rem}
+.humanity>.chapter-title,.humanity>.words{margin:0 auto 0 0}
+.humanity>.words{margin-top:1.5rem}
+.humanity .story-image{inset:6% -18% 16% auto;width:69%;mask-image:radial-gradient(ellipse 56% 52% at 56% 50%,black 18%,transparent 99%)}
+.humanity .story-image img{object-position:52% 50%;filter:brightness(.78)}
+.humanity .story-year{font-size:clamp(5.5rem,8vw,9rem)}
+.memoir blockquote{text-align:center;margin-top:var(--space);color:var(--ruby);font-style:normal}
+.memoir blockquote strong{color:inherit;font:inherit}
+.afterword{padding:var(--space) 0 4rem;margin-top:1rem}
+.afterword:before{content:'';position:absolute;inset:0 -17%;background:radial-gradient(ellipse 40% 53% at 50% 54%,#70101788,transparent);z-index:-1}
+.closing-scene{display:grid;align-items:center;text-align:left;grid-template-columns:minmax(0,1fr) 31% minmax(0,1fr);gap:3%;isolation:isolate}
+.closing-portrait{grid-column:2;grid-row:1;position:relative}
+.closing-portrait svg:not(.orbits){width:100%;display:block;mask-image:linear-gradient(black 55%,transparent 97%)}
+.orbits{position:absolute;width:177%;top:5%;left:-38%;color:#ff807773;z-index:-1;mask-image:linear-gradient(90deg,transparent 1%,black 22% 78%,transparent)}
+.memoir .sign{font:400 clamp(2.6rem,4.2vw,5.2rem)/1.3 Madi,cursive;rotate:-5deg;margin-top:-1.2rem;position:relative}
+.sign strong{font:inherit}
+@media(max-width:1080px){
+ .foreword,.chapters{width:88%}
+ .roles{max-width:70%;margin-top:-2vw}
+ .closing-scene{grid-template-columns:1fr 26% 1fr}
+ .memoir .sign{margin-top:1.3rem}
+ .lens .story-image{left:-10%;width:62%}
+}
+@media(max-width:860px){
+ .memoir{--gulf:2.15rem}
+ .spread{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+ .memoir h2,.perspectives h2{font-size:clamp(2.25rem,4.9vw,3rem)}
+ .memoir h3{letter-spacing:.085em}
+ .story-face{height:125%}
+ .roles{font-size:.8rem;margin-top:0}
+ .legacy dd{font-size:.85rem}
+ .closing-scene{display:block;text-align:center}
+ .closing-portrait{width:min(55%,275px);margin:0 auto -1.5rem}
+ .closing-scene .words+.words{margin-top:1rem}
+}
+@media(max-width:720px){
+ .memoir{--space:3.2rem}
+ .foreword,.chapters{width:88%}
+ .story-stage{padding-top:1.55rem}
+ .story-label{font-size:.77rem}
+ .title-scene{width:97%;aspect-ratio:1200/555;margin-top:1rem}
+ .title-scene h1{top:18%}
+ .story-face{height:103%;left:55%}
+ .roles{font-size:.78rem;letter-spacing:.045em;max-width:90%;margin-top:-3.8vw}
+ .roles:after{margin-top:1rem}
+ .foreword{font-size:1rem;padding-top:1.2rem}
+ .spread,.double-words{display:block}
+ .spread>.chapter-title{position:static}
+ .memoir h2,.perspectives h2,.agency>.chapter-title h2{font-size:clamp(1.9rem,8.5vw,3rem)}
+ .memoir h3{margin-top:.8rem}
+ .memoir .chapter-title{margin-bottom:1.4rem}
+ .double-words>.words+.words{margin-top:1em}
+ .iris{width:88%;top:-18%;left:-32%}
+ .agency{text-align:left}
+ .legacy dl{justify-content:center;text-align:center}
+ .legacy dl div{width:33.3%}
+ .legacy dt{font-size:clamp(1.9rem,7.6vw,2.5rem)}
+ .legacy dd{font-size:.8rem}
+ .legacy h3{text-align:center;gap:.7rem}
+ .illustrated{padding:0}
+ .illustrated>.words,.illustrated>.chapter-title{width:100%;margin-left:0}
+ .illustrated .story-image{position:relative;width:126%;inset:auto;margin:-1.2rem -13% -1rem;height:clamp(205px,54vw,315px);mask-image:linear-gradient(transparent,black 28% 61%,transparent)}
+ .humanity .story-image{margin-bottom:-3.3rem}
+ .lens .story-image img{object-position:20% 46%}
+ .memoir blockquote{font-size:clamp(1.9rem,7vw,2.7rem);margin:2rem 0 0}
+ .perspectives section+section{margin-top:var(--space)}
+ .memoir .sign{font-size:clamp(2.2rem,7.5vw,3rem)}
+ .afterword{padding-bottom:2.4rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .title-scene h1{animation:titles 1.15s var(--ease) backwards}
+ .story-face svg{animation:portrait-in 1.45s var(--ease) backwards}
+ .story-label,.roles,.foreword{animation:rise .88s var(--ease) .2s backwards}
+ .motes i{animation:drift 16s ease-in-out var(--wait) infinite alternate}
+ .story-image img{scale:1.09;translate:0 var(--drift,0px)}
+ .orbits{animation:orbitDrift 9s ease-in-out infinite alternate}
+ .sign.signed{animation:writing 1.75s var(--ease) backwards}
+ @keyframes writing{from{clip-path:inset(-40% 100% -40% 0)}to{clip-path:inset(-40% 0 -40% 0)}}
+ @keyframes titles{from{scale:1.08;opacity:0;filter:blur(8px)}}
+ @keyframes portrait-in{from{transform:translateY(10%) scale(1.07);opacity:0}}
+ @keyframes orbitDrift{from{translate:0 -4px;rotate:-4deg}to{translate:4px 12px;rotate:3deg}}
+ @keyframes drift{from{transform:translate(0,18px);opacity:.03}to{transform:translate(36px,-60px);opacity:.51}}
+}

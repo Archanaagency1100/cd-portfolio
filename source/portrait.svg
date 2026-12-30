@@ -1,0 +1,4 @@
+<svg viewBox="0 0 530 643" role="img" aria-label="Charanjeet Dhiman" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="outline"><path d="M20 643 Q14 570 25 530 L18 526 Q32 483 39 434 Q51 336 102 320 L140 312 Q198 289 227 282 L230 251 230 210 Q212 214 211 184 L206 164 209 148 Q206 110 196 80 L205 67 Q235 37 276 25 L304 29 Q335 15 352 35 Q380 49 378 79 L376 92 Q382 118 376 148 L374 178 Q382 197 370 202 L364 202 357 244 356 286 Q415 311 464 340 Q519 375 513 535 L509 537 Q526 600 488 643 Z"/></clipPath></defs>
+    <image width="1024" height="643" href="assets/images/president.webp" clip-path="url(#outline)"/>
+   </svg>

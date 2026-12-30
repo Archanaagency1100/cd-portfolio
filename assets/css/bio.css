@@ -48,6 +48,7 @@
 .agency>.chapter-title,.afterword>.chapter-title{margin:0 auto 2.25rem}
 .agency>.chapter-title h2{font-size:clamp(2.3rem,3.85vw,4.5rem)}
 .agency .double-words{text-align:left}
+.agency{background-image:url('../images/motorcycle-sketch.webp');background-repeat:no-repeat;background-position:50% 58%;background-size:auto min(46vh,560px);background-attachment:fixed}
 .story-year{font:400 clamp(5.7rem,10.8vw,12rem)/1.03 var(--display);display:block;letter-spacing:-.015em;background:linear-gradient(175deg,#ff8972 8%,#f73330 48%,#741119 91%);background-clip:text;color:transparent;padding-bottom:.1em}
 .story-dash{display:block;font-size:.68em;line-height:.6;margin:0 0 .54em;color:#e3423d}
 .agency:before{content:'';position:absolute;inset:-14% -38%;z-index:-1;background:radial-gradient(ellipse 44% 42% at 50% 32%,#560c126b,transparent)}
@@ -90,6 +91,7 @@
  .closing-scene{grid-template-columns:1fr 26% 1fr}
  .memoir .sign{margin-top:1.3rem}
  .lens .story-image{left:-10%;width:62%}
+ .agency{background-size:auto min(44vh,500px);background-position:50% 58%}
 }
 @media(max-width:860px){
  .memoir{--gulf:2.15rem}
@@ -102,6 +104,7 @@
  .closing-scene{display:block;text-align:center}
  .closing-portrait{width:min(55%,275px);margin:0 auto -1.5rem}
  .closing-scene .words+.words{margin-top:1rem}
+ .agency{background-size:auto min(38vh,410px);background-position:50% 62%}
 }
 @media(max-width:720px){
  .memoir{--space:3.2rem}
@@ -127,6 +130,7 @@
  .legacy dt{font-size:clamp(1.9rem,7.6vw,2.5rem)}
  .legacy dd{font-size:.8rem}
  .legacy h3{text-align:center;gap:.7rem}
+ .agency{background-position:50% 68%;background-size:auto min(34vh,330px);background-attachment:scroll}
  .illustrated{padding:0}
  .illustrated>.words,.illustrated>.chapter-title{width:100%;margin-left:0}
  .illustrated .story-image{position:relative;width:126%;inset:auto;margin:-1.2rem -13% -1rem;height:clamp(205px,54vw,315px);mask-image:linear-gradient(transparent,black 28% 61%,transparent)}

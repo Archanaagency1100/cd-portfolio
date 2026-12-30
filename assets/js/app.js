@@ -15,6 +15,48 @@ if('IntersectionObserver' in window && motionOK){
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#nav.show')){bootstrap.Collapse.getOrCreateInstance($('#nav')).hide();$('.menu-btn').focus()}
 });
+const mainNav=$('.navbar-collapse');
+if(mainNav){
+ const floatingNav=document.createElement('nav');
+ floatingNav.className='scroll-nav';
+ floatingNav.setAttribute('aria-label','Floating site navigation');
+ floatingNav.setAttribute('aria-hidden','true');
+ const entries=[{href:'#top',label:'Home',mark:'CD'},...$$('a.navitem',mainNav).map(link=>({
+  href:link.getAttribute('href'),
+  label:link.textContent.trim(),
+  mark:({ 'Know Me':'ME','Work':'WK','Achievements':'AW','Social Work':'SW','Blog':'BL','Contact':'CT' })[link.textContent.trim()]||link.textContent.trim().slice(0,2).toUpperCase()
+ }))];
+ entries.forEach(entry=>{
+  const link=document.createElement('a');
+  link.className='scroll-nav-link';
+  link.href=entry.href;
+  link.setAttribute('aria-label',entry.label);
+  link.title=entry.label;
+  link.tabIndex=-1;
+  const mark=document.createElement('span');
+  mark.className='scroll-nav-mark';
+  mark.setAttribute('aria-hidden','true');
+  mark.textContent=entry.mark;
+  link.append(mark);
+  floatingNav.append(link);
+ });
+ document.body.append(floatingNav);
+ const floatingLinks=$$('a',floatingNav);
+ let navFrame=0;
+ function updateFloatingNav(){
+  navFrame=0;
+  const show=window.scrollY>Math.max(180,innerHeight*.22);
+  if(show===floatingNav.classList.contains('is-visible'))return;
+  floatingNav.classList.toggle('is-visible',show);
+  floatingNav.setAttribute('aria-hidden',String(!show));
+  floatingLinks.forEach(link=>link.tabIndex=show?0:-1);
+ }
+ addEventListener('scroll',()=>{
+  if(!navFrame)navFrame=requestAnimationFrame(updateFloatingNav);
+ },{passive:true});
+ addEventListener('resize',updateFloatingNav);
+ updateFloatingNav();
+}
 const filterButtons=$$('[data-filter]'), gallery=$('#gallery'), front=!!$('.front-programs');
 const slowOut='cubic-bezier(.18,.72,.18,1)';
 function filter(requested,initial=false){

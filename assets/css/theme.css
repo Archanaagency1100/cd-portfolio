@@ -269,3 +269,12 @@ html[data-theme=light] {
 @media(hover:hover){
  .poster .subject:hover:not(.quote-dismissed) + #portrait-quote{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
 }
+
+@media(max-width:767.98px){
+ .poster .subject{width:54%;left:73%;top:17vw}
+ #portrait-quote{top:54vw}
+}
+@media(max-width:480px){
+ .poster .subject{width:56%;left:72%;top:23vw}
+ #portrait-quote{top:62vw}
+}

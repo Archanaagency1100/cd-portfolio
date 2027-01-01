@@ -17,44 +17,46 @@ document.addEventListener('keydown',e=>{
 });
 const mainNav=$('.navbar-collapse');
 if(mainNav){
- const floatingNav=document.createElement('nav');
- floatingNav.className='scroll-nav';
- floatingNav.setAttribute('aria-label','Floating site navigation');
- floatingNav.setAttribute('aria-hidden','true');
- const entries=[{href:'#top',label:'Home',mark:'CD'},...$$('a.navitem',mainNav).map(link=>({
-  href:link.getAttribute('href'),
-  label:link.textContent.trim(),
-  mark:({ 'Know Me':'ME','Work':'WK','Achievements':'AW','Social Work':'SW','Blog':'BL','Contact':'CT' })[link.textContent.trim()]||link.textContent.trim().slice(0,2).toUpperCase()
- }))];
- entries.forEach(entry=>{
+ const nav=document.createElement('nav');
+ nav.className='scroll-nav';
+ nav.setAttribute('aria-label','Quick navigation');
+ nav.innerHTML='<button type="button" aria-expanded="false" aria-controls="quick-links"><span aria-hidden="true"></span>Menu</button><div id="quick-links" data-lenis-prevent hidden></div>';
+ const button=$('button',nav), links=$('#quick-links',nav);
+ const home=$('.monogram');
+ [home,...$$('a.navitem',mainNav)].forEach((source,i)=>{
   const link=document.createElement('a');
-  link.className='scroll-nav-link';
-  link.href=entry.href;
-  link.setAttribute('aria-label',entry.label);
-  link.title=entry.label;
-  link.tabIndex=-1;
-  const mark=document.createElement('span');
-  mark.className='scroll-nav-mark';
-  mark.setAttribute('aria-hidden','true');
-  mark.textContent=entry.mark;
-  link.append(mark);
-  floatingNav.append(link);
+  link.href=source.href;
+  link.textContent=i===0?'Home':source.textContent.trim();
+  if(link.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,''))link.setAttribute('aria-current','page');
+  link.style.setProperty('--order',i);
+  links.append(link);
  });
- document.body.append(floatingNav);
- const floatingLinks=$$('a',floatingNav);
- let navFrame=0;
- function updateFloatingNav(){
-  navFrame=0;
-  const show=window.scrollY>Math.max(180,innerHeight*.22);
-  if(show===floatingNav.classList.contains('is-visible'))return;
-  floatingNav.classList.toggle('is-visible',show);
-  floatingNav.setAttribute('aria-hidden',String(!show));
-  floatingLinks.forEach(link=>link.tabIndex=show?0:-1);
+ document.body.append(nav);
+ function setOpen(open){
+  links.hidden=!open;
+  button.setAttribute('aria-expanded',String(open));
+  button.lastChild.textContent=open?'Close':'Menu';
  }
- addEventListener('scroll',()=>{
-  if(!navFrame)navFrame=requestAnimationFrame(updateFloatingNav);
- },{passive:true});
+ button.onclick=()=>setOpen(links.hidden);
+ links.addEventListener('click',()=>setOpen(false));
+ function dismiss(event){
+  if(!links.hidden&&!nav.contains(event.target))setOpen(false);
+ }
+ document.addEventListener('pointerdown',dismiss);
+ document.addEventListener('focusin',dismiss);
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!links.hidden){setOpen(false);button.focus()}
+ });
+ function updateFloatingNav(){
+  const show=scrollY>Math.max(180,innerHeight*.22)&&!mainNav.classList.contains('show');
+  if(!show&&!links.hidden)setOpen(false);
+  nav.inert=!show;
+  nav.classList.toggle('is-visible',show);
+ }
+ addEventListener('scroll',updateFloatingNav,{passive:true});
  addEventListener('resize',updateFloatingNav);
+ mainNav.addEventListener('shown.bs.collapse',updateFloatingNav);
+ mainNav.addEventListener('hidden.bs.collapse',updateFloatingNav);
  updateFloatingNav();
 }
 const filterButtons=$$('[data-filter]'), gallery=$('#gallery'), front=!!$('.front-programs');

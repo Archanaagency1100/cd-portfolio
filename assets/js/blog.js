@@ -22,6 +22,7 @@ function isPost(value){
 }
 
 function postUrl(post){
+ if(post.sourceUrl)return new URL(new URL(post.sourceUrl).pathname.slice(1),document.baseURI).href;
  const url=new URL('blog.html',document.baseURI);
  url.searchParams.set('post',post.slug);
  return url.href;
@@ -291,5 +292,12 @@ filterButtons.forEach(button=>button.addEventListener('click',()=>{
  filterPosts(button.dataset.blogFilter);
 }));
 
-loadPosts();
+if(document.body.dataset.article){
+ const article=JSON.parse(document.querySelector('#article-schema').textContent);
+ document.querySelector('.blog-detail-header').append(makeDetailShareButton({
+  title:article.headline,excerpt:article.description,sourceUrl:article.url
+ }));
+}else{
+ loadPosts();
+}
 })();

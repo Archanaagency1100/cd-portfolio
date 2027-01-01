@@ -217,3 +217,55 @@ html[data-theme=light] {
 @media(min-width:768px) and (max-width:1150px){
  [data-theme=light] .identity h1{font-size:6.85cqw}
 }
+
+/* Personal photo archive */
+#people{margin-block:clamp(3rem,6vw,7rem);scroll-margin-top:6rem}
+.album-heading,.album-controls{display:flex;align-items:center;gap:.65rem}
+.album-heading{justify-content:space-between;margin-bottom:clamp(1.2rem,2vw,2.4rem)}
+#people-title{font:400 clamp(2rem,4.5vw,6rem)/1.04 Georgia,serif;letter-spacing:-.045em;text-transform:none;margin:0}
+#people-title em{color:var(--red);display:inline-block}
+.album-controls button{border:1px solid var(--line);border-radius:50%;width:clamp(42px,3.6vw,64px);aspect-ratio:1;color:var(--ink);font:1.5rem/1 Arial}
+.album-controls button:is(:hover,:focus-visible){background:var(--red);color:white}
+.album-page{display:grid;grid-template-columns:46fr 23fr 31fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);aspect-ratio:2.45}
+.album-page figure{margin:0;display:flex;flex-direction:column;min-width:0}
+.album-page figure:nth-child(-n+2){grid-row:span 2}
+.album-page img{width:100%;height:0;flex:1;object-fit:cover;object-position:50% 35%;filter:saturate(.78)}
+.album-page figcaption{display:flex;align-items:center;gap:.7em;padding-top:.55em;font:400 clamp(.95rem,1.3vw,1.6rem)/1.2 Georgia,serif}
+.album-page figcaption span{font:500 .7rem Inter,sans-serif;color:var(--red);letter-spacing:.08em}
+@media(max-width:900px){
+ .album-page{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;aspect-ratio:auto;gap:18px 12px}
+ .album-page figure:first-child{grid-area:1/1/2/3}
+ .album-page figure:first-child img{flex:none;height:auto;aspect-ratio:1.55}
+ .album-page figure:nth-child(2){grid-area:2/1/4/2}
+ .album-page figure:nth-child(n+3) img{flex:none;height:auto;aspect-ratio:1.65}
+ .album-heading{align-items:end}
+ #people-title em{display:block}
+ .album-controls{gap:6px}
+ .album-page figcaption{font-size:.9rem;gap:.4em}
+}
+
+.poster button.subject{pointer-events:auto;cursor:pointer;padding:0;border:0;background:transparent}
+#portrait-quote{
+ position:absolute;z-index:3;left:54%;top:70%;transform:translate(-50%,-40%);
+ width:min(37%,27rem);padding:1.65em 1.9em;color:#211b18;text-align:center;
+ font:400 clamp(.94rem,1.55cqw,1.45rem)/1.18 Georgia,serif;text-wrap:balance;
+ filter:drop-shadow(0 4px 10px #0004);pointer-events:none;opacity:0;visibility:hidden
+}
+#portrait-quote svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#portrait-quote::before,#portrait-quote::after{
+ content:"";position:absolute;background:#fffaf0;border-radius:50%;aspect-ratio:1
+}
+#portrait-quote::before{width:.95em;left:63%;bottom:102%}
+#portrait-quote::after{width:.52em;left:59%;bottom:calc(102% + 1.25em)}
+#portrait-quote em{display:block;color:#855821;font-size:1.15em;margin-bottom:.12em}
+@media(prefers-reduced-motion:no-preference){
+ #portrait-quote{transition:opacity .22s,transform .22s,visibility .22s}
+}
+@media(max-width:767.98px){
+ #portrait-quote{left:50%;top:62vw;width:min(92%,22rem)}
+}
+
+.poster .subject:is(:focus-visible,.show-quote) + #portrait-quote{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+@media(hover:hover){
+ .poster .subject:hover:not(.quote-dismissed) + #portrait-quote{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+}

@@ -244,3 +244,21 @@ if(fine&&motionOK){
   $('.cursor').classList.toggle('view',!!e.target.closest('.pick,.negative'));
  });
 }
+
+const peopleGallery = document.getElementById('album');
+if (peopleGallery) new bootstrap.Carousel(peopleGallery, { interval: false, ride: false });
+
+const portrait = document.querySelector('.poster button.subject');
+if (portrait) {
+ portrait.addEventListener('click', () => {
+  if (!matchMedia('(hover:hover)').matches) portrait.classList.toggle('show-quote');
+ });
+ portrait.addEventListener('pointerleave', () => portrait.classList.remove('quote-dismissed'));
+ portrait.addEventListener('blur', () => portrait.classList.remove('show-quote'));
+ document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  portrait.classList.remove('show-quote');
+  if (portrait.matches(':hover')) portrait.classList.add('quote-dismissed');
+  if (document.activeElement === portrait) portrait.blur();
+ });
+}
